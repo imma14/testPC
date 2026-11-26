@@ -16,8 +16,8 @@ BODY=$(jq -n \
    + (if $branch != "" then {branch_id: $branch} else {} end)')
 
 echo "Lancement de l'export..."
-JOB_ID=(curl-sf-XPOST-H"AUTH" -H "Content-Type: application/json" \
-  -d "BODY""API/apps/download" | jq -r '.id')
+RESPONSE=(curl-sf-XPOST-H"AUTH" -H "Content-Type: application/json" -d "BODY""API/apps/download")
+JOB_ID=(echo"RESPONSE" | jq -r '.id')
 echo "Job $JOB_ID"
 
 # Polling (max ~10 min)
