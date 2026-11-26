@@ -31,9 +31,4 @@ jobs:
           name: playcanvas-build
           path: build/
 
-      # Déploiement : à adapter selon ton serveur (exemple SFTP/rsync)
-      # - name: Upload sur le serveur
-      #   run: |
-      #     echo "${{ secrets.DEPLOY_SSH_KEY }}" > key && chmod 600 key
-      #     rsync -avz --delete -e "ssh -i key -o StrictHostKeyChecking=no" \
-      #       build/ secrets.DEPLOYUSER@{{ secrets.DEPLOY_HOST }}:/chemin/cible/
+  
